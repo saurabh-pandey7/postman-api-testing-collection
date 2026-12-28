@@ -25,8 +25,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "const data = pm.response.json();",
-              "pm.test(\"Response contract\", function () { pm.expect(data.id).to.eql(1); pm.expect(data.title).to.be.a(\"string\"); });"
+              "const responseBody = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(responseBody.id).to.eql(1); pm.expect(responseBody.title).to.be.a(\"string\"); });"
             ]
           }
         }
@@ -51,8 +51,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "const data = pm.response.json();",
-              "pm.test(\"Response contract\", function () { pm.expect(data).to.be.an(\"array\").that.is.not.empty; data.forEach(x => pm.expect(x.userId).to.eql(1)); });"
+              "const responseBody = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(responseBody).to.be.an(\"array\").that.is.not.empty; responseBody.forEach(x => pm.expect(x.userId).to.eql(1)); });"
             ]
           }
         }
@@ -77,8 +77,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
-              "const data = pm.response.json();",
-              "pm.test(\"Response contract\", function () { pm.expect(data).to.eql({}); });"
+              "const responseBody = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(responseBody).to.eql({}); });"
             ]
           }
         }
@@ -103,8 +103,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "const data = pm.response.json();",
-              "pm.test(\"Response contract\", function () { pm.expect(data).to.be.an(\"array\").that.is.not.empty; data.forEach(x => pm.expect(x.postId).to.eql(1)); });"
+              "const responseBody = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(responseBody).to.be.an(\"array\").that.is.not.empty; responseBody.forEach(x => pm.expect(x.postId).to.eql(1)); });"
             ]
           }
         }
@@ -129,8 +129,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "const data = pm.response.json();",
-              "pm.test(\"Response contract\", function () { pm.expect(data).to.be.an(\"array\").that.is.not.empty; pm.expect(data[0]).to.have.all.keys(\"userId\",\"id\",\"title\",\"body\"); });"
+              "const responseBody = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(responseBody).to.be.an(\"array\").that.is.not.empty; pm.expect(responseBody[0]).to.have.all.keys(\"userId\",\"id\",\"title\",\"body\"); });"
             ]
           }
         }
@@ -168,8 +168,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
-              "const data = pm.response.json();",
-              "pm.test(\"Response contract\", function () { pm.expect(data.title).to.eql(\"QA demo\"); pm.expect(data.id).to.be.a(\"number\"); });"
+              "const responseBody = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(responseBody.title).to.eql(\"QA demo\"); pm.expect(responseBody.id).to.be.a(\"number\"); });"
             ]
           }
         }
@@ -207,8 +207,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "const data = pm.response.json();",
-              "pm.test(\"Response contract\", function () { pm.expect(data.id).to.eql(1); pm.expect(data.title).to.eql(\"QA replacement\"); });"
+              "const responseBody = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(responseBody.id).to.eql(1); pm.expect(responseBody.title).to.eql(\"QA replacement\"); });"
             ]
           }
         }
@@ -246,8 +246,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "const data = pm.response.json();",
-              "pm.test(\"Response contract\", function () { pm.expect(data.id).to.eql(1); pm.expect(data.title).to.eql(\"QA patch\"); });"
+              "const responseBody = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(responseBody.id).to.eql(1); pm.expect(responseBody.title).to.eql(\"QA patch\"); });"
             ]
           }
         }
@@ -272,8 +272,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "const data = pm.response.json();",
-              "pm.test(\"Response contract\", function () { pm.expect(data).to.eql({}); });"
+              "const responseBody = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(responseBody).to.eql({}); });"
             ]
           }
         }
@@ -298,8 +298,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "const data = pm.response.json();",
-              "pm.test(\"Response contract\", function () { pm.expect(data.id).to.eql(1); pm.expect(data.email).to.be.a(\"string\"); });"
+              "const responseBody = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(responseBody.id).to.eql(1); pm.expect(responseBody.email).to.be.a(\"string\"); });"
             ]
           }
         }
