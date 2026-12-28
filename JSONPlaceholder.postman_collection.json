@@ -1,0 +1,309 @@
+{
+  "info": {
+    "name": "JSONPlaceholder REST API QA | Saurabh Pandey",
+    "description": "Portfolio demo. Four read-only checks were independently executed via Python HTTP, not Postman. All collection requests remain unexecuted in Postman. Writes are simulated by JSONPlaceholder and do not persist.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "699a31ad-d011-4048-9962-3e4621bc4311"
+  },
+  "item": [
+    {
+      "name": "API-01 Get post 1",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(data.id).to.eql(1); pm.expect(data.title).to.be.a(\"string\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-02 Filter posts by user",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts?userId=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(data).to.be.an(\"array\").that.is.not.empty; data.forEach(x => pm.expect(x.userId).to.eql(1)); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-03 Missing post",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts/999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(data).to.eql({}); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-04 Comments by post",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/comments?postId=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(data).to.be.an(\"array\").that.is.not.empty; data.forEach(x => pm.expect(x.postId).to.eql(1)); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-05 List posts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(data).to.be.an(\"array\").that.is.not.empty; pm.expect(data[0]).to.have.all.keys(\"userId\",\"id\",\"title\",\"body\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-06 Create simulated post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"QA demo\",\n  \"body\": \"Demo content\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(data.title).to.eql(\"QA demo\"); pm.expect(data.id).to.be.a(\"number\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-07 Replace simulated post",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"title\": \"QA replacement\",\n  \"body\": \"Demo content\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(data.id).to.eql(1); pm.expect(data.title).to.eql(\"QA replacement\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-08 Patch simulated title",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"QA patch\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(data.id).to.eql(1); pm.expect(data.title).to.eql(\"QA patch\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-09 Delete simulated post",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(data).to.eql({}); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-10 Get user 1",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Response contract\", function () { pm.expect(data.id).to.eql(1); pm.expect(data.email).to.be.a(\"string\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
