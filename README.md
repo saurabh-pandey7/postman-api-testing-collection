@@ -1,3 +1,4 @@
+[![REST API Automation Tests](https://github.com/saurabh-pandey7/postman-api-testing-collection/actions/workflows/api-tests.yml/badge.svg)](https://github.com/saurabh-pandey7/postman-api-testing-collection/actions/workflows/api-tests.yml)
 # JSONPlaceholder REST API QA
 Portfolio prepared for Saurabh Pandey. Public demo: https://jsonplaceholder.typicode.com/.
 ## Run
